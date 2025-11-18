@@ -1,0 +1,57 @@
+# Dependencies
+/vendor/
+/public_html/vendor/
+/public_html/dompdf/vendor/
+/node_modules/
+
+# Configuration files with sensitive data
+/public_html/includes/config.php
+/public_html/includes/config.production.php
+/public_html/includes/config.email.php
+/public_html/includes/db.php
+
+# Logs
+*.log
+/public_html/logs/
+/public_html/pages/error_log.txt
+
+# Uploads and user-generated content
+/public_html/uploads/
+/public_html/pages/uploads/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Composer
+composer.phar
+/public_html/composer-setup.php
+
+# Backup files
+*.backup
+*.bak
+*_backup_*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+

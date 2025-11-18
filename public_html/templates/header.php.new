@@ -1,0 +1,125 @@
+<?php
+/**
+ * Header template for the Auto Demolition Management System
+ */
+
+// Initialize the application
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/db.php';
+
+init_app();
+
+// Get current page name
+$current_page = basename($_SERVER['PHP_SELF']);
+?>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo APP_NAME; ?></title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/style.css">
+    
+    <!-- Page specific CSS -->
+    <?php if (file_exists(__DIR__ . '/../assets/css/' . pathinfo($current_page, PATHINFO_FILENAME) . '.css')): ?>
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/<?php echo pathinfo($current_page, PATHINFO_FILENAME); ?>.css">
+    <?php endif; ?>
+</head>
+<body>
+    <?php if (is_logged_in() && $current_page != 'login.php'): ?>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="<?php echo BASE_URL; ?>/pages/dashboard.php">
+                    <i class="fas fa-car-crash me-2"></i><?php echo APP_NAME; ?>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($current_page == 'dashboard.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/dashboard.php">
+                                <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-tools me-1"></i> Servizi
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'verifica.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/verifica.php">
+                                        <i class="fas fa-search me-1"></i> Verifica Veicolo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'registrazione.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/registrazione.php">
+                                        <i class="fas fa-clipboard-list me-1"></i> Registrazione Veicolo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'bonifica.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/bonifica.php">
+                                        <i class="fas fa-recycle me-1"></i> Bonifica
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'smontaggio.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/smontaggio.php">
+                                        <i class="fas fa-wrench me-1"></i> Smontaggio
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'stock.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/stock.php">
+                                        <i class="fas fa-boxes me-1"></i> Stock Materiali
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'uscita.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/uscita.php">
+                                        <i class="fas fa-truck-loading me-1"></i> Uscita Materiali
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'reportistica.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/reportistica.php">
+                                        <i class="fas fa-chart-bar me-1"></i> Reportistica
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'documenti.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/documenti.php">
+                                        <i class="fas fa-file-alt me-1"></i> Documenti
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'pesocamion.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/pesocamion.php">
+                                        <i class="fas fa-weight me-1"></i> Peso Camion
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?php echo ($current_page == 'serbatoi.php') ? 'active' : ''; ?>" href="<?php echo BASE_URL; ?>/pages/serbatoi.php">
+                                        <i class="fas fa-gas-pump me-1"></i> Serbatoi
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?php echo BASE_URL; ?>/logout.php">
+                                <i class="fas fa-sign-out-alt me-1"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <?php endif; ?>
+    <main class="container mt-4">
+        <?php display_flash_message(); ?>
